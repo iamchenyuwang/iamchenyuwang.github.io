@@ -1,18 +1,18 @@
 # Chenyu Wang — Academic Website
 
-A static, single-page academic website. The homepage contains the research profile,
+A static academic website. The homepage contains the research profile,
 news, publications, and professional service in one reading flow.
 
 ## Structure
 
 ```text
 index.html          # Main academic profile and publication record
-home.css            # Homepage layout and responsive styles
+blog.html           # Blog landing page
+home.css            # Shared layout and responsive styles
 assets/             # Profile image, PDFs, and other static files
 ```
 
-Legacy URLs `publications.html` and `blog.html` redirect into the single-page site so
-existing external links continue to work.
+The legacy URL `publications.html` redirects to the publication list on the homepage.
 
 ## Local preview
 

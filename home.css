@@ -159,12 +159,24 @@ nav a::after {
     transition: transform .25s var(--ease);
 }
 
-nav a:hover {
+nav a:hover,
+nav a[aria-current="page"] {
     color: var(--ink);
 }
 
-nav a:hover::after {
+nav a:hover::after,
+nav a[aria-current="page"]::after {
     transform: scaleX(1);
+}
+
+.blog-intro {
+    padding-top: 24vh;
+    text-align: center;
+}
+
+.blog-intro p {
+    font-size: 20px;
+    margin-bottom: 32px;
 }
 
 /* Profile --------------------------------------------------------------- */
@@ -711,5 +723,17 @@ footer p {
 
     .scholar-link {
         margin-left: 0;
+    }
+}
+
+@media (max-width: 440px) {
+    :root {
+        --header-h: 84px;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
     }
 }
