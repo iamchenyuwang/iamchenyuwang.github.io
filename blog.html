@@ -3,13 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="description" content="Chenyu Wang’s monthly reflections on technology trends. Subscribe via RSS to follow along.">
+    <script src="assets/copy-feed.js" defer></script>
     <title>Blog — Chenyu Wang</title>
+    <link rel="alternate" type="application/rss+xml" title="Chenyu Wang’s Blog" href="feed.xml">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
-    <link rel="stylesheet" href="home.css?v=20261216-1">
+    <link rel="stylesheet" href="home.css?v=20261217-1">
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to main content</a>
@@ -18,17 +21,26 @@
             <a class="site-name" href="./">Chenyu Wang</a>
             <nav aria-label="Primary navigation">
                 <a href="./#news">News</a>
+                <a href="blog.html" aria-current="page">Blog</a>
                 <a href="./#publications">Publications</a>
                 <a href="./#service">Service</a>
-                <a href="blog.html" aria-current="page">Blog</a>
             </nav>
         </div>
     </header>
 
     <main id="content" class="page-width blog-intro">
         <h1>Blog</h1>
-        <p>Coming soon.</p>
-        <a href="./">← Back to home</a>
+        <p><strong>Coming soon.</strong> I plan to write once a month about a technology trend that’s caught my attention, what I think will change, and where I’m still skeptical.</p>
+        <section id="subscribe" aria-labelledby="subscribe-title">
+            <h2 id="subscribe-title">Subscribe via RSS</h2>
+            <p>I’d love to have you follow along. Paste this link into your RSS reader to get the first post and every one after it.</p>
+            <div class="feed-links">
+                <a id="feed-url" href="feed.xml">https://iamchenyuwang.github.io/feed.xml</a>
+                <button class="subscribe" type="button" hidden>Copy feed link</button>
+            </div>
+            <span role="status"></span>
+        </section>
+        <a href="./#blog">← Back to home</a>
     </main>
 </body>
 </html>

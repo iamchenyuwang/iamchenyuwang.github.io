@@ -24,8 +24,7 @@ import stat
 import sys
 from html.parser import HTMLParser
 
-REGION_START = '<section class="section" id="news"'
-REGION_END = '<section class="section" id="service"'
+SECTION_IDS = ("news", "blog", "publications", "service")
 
 ALLOWED_TAGS = {
     "section", "h2", "h3", "ul", "ol", "li", "div", "p",
@@ -107,28 +106,36 @@ def read_regular_file(path: str) -> str:
         return handle.read().decode("utf-8")
 
 
-def split_page(text: str) -> tuple[str, str, str]:
-    if text.count(REGION_START) != 1 or text.count(REGION_END) != 1:
-        raise ValueError("the News or Service section marker is missing or duplicated")
-    start = text.index(REGION_START)
-    end = text.index(REGION_END)
-    if end < start:
-        raise ValueError("the Service section appears before the News section")
-    return text[:start], text[start:end], text[end:]
+def split_page(text: str) -> tuple[str, str, str, str, str]:
+    offsets = []
+    for section in SECTION_IDS:
+        marker = f'<section class="section" id="{section}"'
+        if text.count(marker) != 1:
+            raise ValueError(f"the {section} section marker is missing or duplicated")
+        offsets.append(text.index(marker))
+    if offsets != sorted(offsets):
+        raise ValueError("the page sections are out of order")
+    news, blog, publications, service = offsets
+    return (text[:news], text[news:blog], text[blog:publications],
+            text[publications:service], text[service:])
 
 
 def validate(current: str, proposed: str) -> list[str]:
     errors: list[str] = []
     try:
-        current_head, current_region, current_tail = split_page(current)
-        proposed_head, proposed_region, proposed_tail = split_page(proposed)
+        current_head, current_news, current_blog, current_pubs, current_tail = split_page(current)
+        proposed_head, proposed_news, proposed_blog, proposed_pubs, proposed_tail = split_page(proposed)
     except ValueError as exc:
         return [str(exc)]
 
     if proposed_head != current_head:
         errors.append("content before the News section changed")
+    if proposed_blog != current_blog:
+        errors.append("the Blog section changed")
     if proposed_tail != current_tail:
         errors.append("content from the Service section onward changed")
+    current_region = current_news + current_pubs
+    proposed_region = proposed_news + proposed_pubs
     if SUSPICIOUS_CHARACTERS.search(proposed_region):
         errors.append("the edited region contains control or bidirectional-override characters")
 
@@ -142,12 +149,13 @@ def validate(current: str, proposed: str) -> list[str]:
     if removed > MAX_REMOVED_LINES:
         errors.append(f"{removed} lines removed; the limit is {MAX_REMOVED_LINES}")
 
-    checker = RegionChecker()
-    checker.feed(proposed_region)
-    checker.close()
-    errors.extend(checker.errors)
-    if checker.open_tags:
-        errors.append("unclosed tags in the edited region: " + ", ".join(checker.open_tags))
+    for section in (proposed_news, proposed_pubs):
+        checker = RegionChecker()
+        checker.feed(section)
+        checker.close()
+        errors.extend(checker.errors)
+        if checker.open_tags:
+            errors.append("unclosed tags in the edited region: " + ", ".join(checker.open_tags))
     return errors
 
 

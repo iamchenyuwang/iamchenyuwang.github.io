@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Chenyu Wang’s Blog</title>
+        <link>https://iamchenyuwang.github.io/blog.html</link>
+        <atom:link href="https://iamchenyuwang.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+        <description>My monthly reflections on technology trends.</description>
+        <language>en</language>
+        <item>
+            <title>Coming soon: a monthly blog on technology trends</title>
+            <link>https://iamchenyuwang.github.io/blog.html</link>
+            <guid isPermaLink="false">chenyu-wang-blog-announcement-2026-12</guid>
+            <pubDate>Thu, 17 Dec 2026 17:55:00 GMT</pubDate>
+            <description>I plan to write once a month about a technology trend that’s caught my attention, what I think will change, and where I’m still skeptical. Thanks for following along!</description>
+        </item>
+    </channel>
+</rss>

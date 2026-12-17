@@ -1,13 +1,14 @@
 # Chenyu Wang — Academic Website
 
 A static academic website. The homepage contains the research profile,
-news, publications, and professional service in one reading flow.
+news, a blog preview, publications, and professional service in one reading flow.
 
 ## Structure
 
 ```text
 index.html          # Main academic profile and publication record
 blog.html           # Blog landing page
+feed.xml            # RSS 2.0 feed for blog subscribers
 home.css            # Shared layout and responsive styles
 assets/             # Profile image, PDFs, and other static files
 ```
@@ -30,6 +31,15 @@ There is no build step. GitHub Pages can serve the repository directly.
 
 - Edit profile, news, publications, and experience in `index.html`.
 - Replace `assets/images/profile.jpg` to update the portrait.
+
+## Publishing a blog post
+
+Link the post from `blog.html` and the Blog section of `index.html`. When publishing
+the first post, replace the coming-soon text on both pages. Add a new `<item>`
+above the previous items in `feed.xml` with the title, absolute post URL, a unique
+permanent GUID, publication date, and summary. Keep existing GUIDs stable.
+Readers subscribe through their RSS app. The site collects no email addresses.
+
 ## Publication updates
 
 A local monthly cron job starts a fresh Codex review using

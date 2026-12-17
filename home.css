@@ -169,16 +169,6 @@ nav a[aria-current="page"]::after {
     transform: scaleX(1);
 }
 
-.blog-intro {
-    padding-top: 24vh;
-    text-align: center;
-}
-
-.blog-intro p {
-    font-size: 20px;
-    margin-bottom: 32px;
-}
-
 /* Profile --------------------------------------------------------------- */
 
 .profile {
@@ -241,6 +231,14 @@ h1 {
 .bio a:hover {
     color: var(--accent-ink);
     background-size: 100% 100%;
+}
+
+.internship {
+    max-width: 660px;
+    margin-bottom: 24px;
+    color: #b42328;
+    font-size: 16px;
+    font-weight: 500;
 }
 
 .contact-links {
@@ -350,6 +348,76 @@ h1 {
     flex: none;
     color: var(--muted);
     font-size: 12.5px;
+}
+
+/* Blog */
+
+#blog-title a {
+    color: inherit;
+}
+
+#blog-title a:hover {
+    color: var(--accent);
+}
+
+.blog-preview,
+.feed-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+}
+
+.blog-preview p {
+    flex: 1 1 32rem;
+    margin: 0;
+}
+
+.subscribe {
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: white;
+    font: 500 15px/1.6 var(--sans);
+    cursor: pointer;
+}
+
+.subscribe:hover {
+    color: white;
+    background: var(--accent-ink);
+}
+
+.blog-intro {
+    max-width: 680px;
+    padding-block: clamp(40px, 10vh, 100px);
+    font-size: 17px;
+}
+
+.blog-intro h1 {
+    margin-bottom: 24px;
+}
+
+#subscribe {
+    margin: 36px 0;
+    padding-block: 28px;
+    border-block: 1px solid var(--line);
+}
+
+#subscribe h2 {
+    font: 500 28px/1.2 var(--serif);
+    color: var(--ink);
+    margin-bottom: 12px;
+}
+
+#feed-url {
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+#subscribe [role="status"]:not(:empty) {
+    display: block;
+    margin-top: 12px;
 }
 
 /* News */
@@ -667,6 +735,7 @@ footer p {
     }
 
     .profile .bio,
+    .profile .internship,
     .profile .contact-links,
     .profile .email-line {
         grid-column: 1 / -1;
